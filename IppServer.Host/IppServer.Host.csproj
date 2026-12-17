@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net47</TargetFramework>
+    <RootNamespace>IppServer.Host</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <ApplicationIcon>Ui\server.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Tools 下是独立的诊断程序（有自己的 csproj），其源码与生成的 AssemblyInfo 不能编进主程序 -->
+    <Compile Remove="Tools\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="PdfiumViewer" Version="2.13.0" />
+    <PackageReference Include="PdfiumViewer.Native.x86_64.v8-xfa" Version="2018.4.8.256" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Ui\server.ico" />
+    <EmbeddedResource Include="Ui\myself.png" />
+    <EmbeddedResource Include="WebUI\logo.png" />
+    <EmbeddedResource Include="WebUI\restriction.html" />
+    <EmbeddedResource Include="WebUI\restriction.js" />
+  </ItemGroup>
+</Project>
+
